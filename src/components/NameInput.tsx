@@ -29,69 +29,88 @@ const NameInput = ({ onNameSubmit }: NameInputProps) => {
 
   return (
     <div className="w-full max-w-md mx-auto relative">
-      {/* Form container with logo overlapping */}
-      <div className="bg-[var(--color-card)] w-full px-4 py-10 rounded-2xl shadow-lg flex flex-col items-center border border-[var(--color-border)] relative overflow-visible">
-        {/* 3D Logo - positioned with more outside and bigger */}
-        <div className="absolute -top-32 left-1/2 transform -translate-x-1/2 z-20">
+      {/* Form container with enhanced styling */}
+      <div className="bg-white w-full px-8 py-12 rounded-3xl shadow-2xl flex flex-col items-center border-2 border-[#550055] relative backdrop-blur-sm bg-opacity-95">
+        {/* Enhanced gradient background effect */}
+        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-50 via-white to-pink-50 opacity-60"></div>
+        
+        {/* Logo inside the form with enhanced effects */}
+        <div className="mb-8 relative z-10">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#550055] to-[#770077] rounded-full blur-2xl opacity-20 scale-150"></div>
           <img
             src={logo}
             alt="UniByte Logo"
-            className="w-64 h-64 sm:w-72 sm:h-72 object-contain"
+            className="w-36 h-36 sm:w-44 sm:h-44 object-contain relative z-10 transition-all duration-500 ease-out"
             style={{
-              filter: 'drop-shadow(0 35px 50px rgba(0, 0, 0, 0.6))',
-              transform: 'perspective(1000px) rotateX(15deg) rotateY(-15deg)',
-              transition: 'transform 0.3s ease'
+              filter: 'drop-shadow(0 20px 40px rgba(85, 0, 85, 0.3))',
+              transform: 'perspective(1000px) rotateX(8deg) rotateY(-8deg)',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'perspective(1000px) rotateX(10deg) rotateY(-10deg) scale(1.05)';
+              e.currentTarget.style.transform = 'perspective(1000px) rotateX(3deg) rotateY(-3deg) scale(1.1) rotate(5deg)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'perspective(1000px) rotateX(15deg) rotateY(-15deg)';
+              e.currentTarget.style.transform = 'perspective(1000px) rotateX(8deg) rotateY(-8deg)';
             }}
           />
         </div>
         
-        {/* Form content with title and logo space */}
-        <div className="w-full mt-24">
-          {/* Title inside the form */}
-          <h2 className="text-3xl font-extrabold text-center mb-6 tracking-tight text-[var(--color-text)]" style={{ letterSpacing: '-0.03em' }}>
+        {/* Form content with enhanced styling */}
+        <div className="w-full relative z-10">
+          {/* Enhanced title with gradient text */}
+          <h2 className="text-4xl font-extrabold text-center mb-8 tracking-tight bg-gradient-to-r from-[#550055] via-[#660066] to-[#770077] bg-clip-text text-transparent" style={{ letterSpacing: '-0.02em' }}>
             Welcome to UniByte
           </h2>
           
-          {/* Centered decorative separator line */}
-          <div className="flex justify-center mb-6">
-            <div className="w-16 h-1 rounded-full" style={{ background: 'var(--color-primary)', opacity: 0.2 }} />
+          {/* Enhanced decorative separator with animation */}
+          <div className="flex justify-center mb-8">
+            <div className="w-24 h-1.5 rounded-full bg-gradient-to-r from-[#550055] to-[#770077] shadow-lg shadow-purple-500/50"></div>
           </div>
-          <p className="text-center text-[var(--color-text)] mb-6 opacity-80">
+          
+          {/* Enhanced description text */}
+          <p className="text-center text-[#550055] mb-8 text-lg font-medium opacity-90 leading-relaxed">
             Test your typing speed and join our leaderboard!
           </p>
+          
+          {/* Enhanced error message */}
           {error && (
-            <div className="p-3 mb-4 text-red-500 bg-red-100 dark:bg-red-900/20 rounded w-full text-center">
+            <div className="p-4 mb-6 text-red-600 bg-red-50 border border-red-200 rounded-xl w-full text-center font-medium shadow-lg shadow-red-100/50 animate-pulse">
               {error}
             </div>
           )}
-          <form onSubmit={handleSubmit} className="space-y-5 w-full">
-            <div>
-              <label htmlFor="name" className="block text-sm font-semibold mb-1 text-[var(--color-text)]">
+          
+          {/* Enhanced form with better spacing and styling */}
+          <form onSubmit={handleSubmit} className="space-y-6 w-full">
+            <div className="relative">
+              <label htmlFor="name" className="block text-sm font-bold mb-3 text-[#550055] uppercase tracking-wider">
                 Enter your name to start
               </label>
-              <input
-                type="text"
-                id="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="input bg-[var(--color-input)] border border-[var(--color-border)] text-[var(--color-text)] placeholder-gray-400"
-                required
-                autoComplete="name"
-                placeholder="Your name"
-                maxLength={20}
-              />
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#550055] to-[#770077] rounded-xl blur-sm opacity-20"></div>
+                <input
+                  type="text"
+                  id="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="input relative w-full px-6 py-4 bg-white border-2 border-[#550055] text-[#550055] placeholder-gray-400 rounded-xl font-medium text-lg focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-[#550055] transition-all duration-300 shadow-lg shadow-purple-500/10"
+                  required
+                  autoComplete="name"
+                  placeholder="Your name"
+                  maxLength={20}
+                />
+              </div>
             </div>
+            
+            {/* Enhanced button with gradient and hover effects */}
             <button
               type="submit"
-              className="btn btn-primary w-full text-lg font-bold mt-2"
+              className="w-full text-lg font-bold mt-4 px-8 py-4 rounded-xl font-bold focus:outline-none focus:ring-4 focus:ring-offset-2 bg-gradient-to-r from-[#550055] to-[#660066] text-white hover:from-[#440044] hover:to-[#550055] focus:ring-purple-500 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25 active:scale-95"
             >
-              Start Typing Test
+              <span className="flex items-center justify-center">
+                Start Typing Test
+                <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
             </button>
           </form>
         </div>
