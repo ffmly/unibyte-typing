@@ -58,7 +58,7 @@ const TypingTest = forwardRef(({ mode, punctuation, numbers, onTypingActive, use
   const currentLineRef = useRef<HTMLDivElement | null>(null);
 
   // Always have enough words for the timer (estimate 2 words per second)
-  const INITIAL_WORD_COUNT = 150;
+  const INITIAL_WORD_COUNT = 600;
 
   // Generate new words when mode, punctuation, or numbers change
   useEffect(() => {
@@ -419,7 +419,7 @@ const TypingTest = forwardRef(({ mode, punctuation, numbers, onTypingActive, use
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-full w-full" style={{ background: 'none', boxShadow: 'none', width: '100vw', boxSizing: 'border-box', marginBottom: 0, border: 'none', outline: 'none' }}>
+    <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center" style={{ height: 'calc(100vh - 200px)' }}>
       {!showResults ? (
         <>
           <div className="mb-4 text-right w-full max-w-3xl mx-auto pr-2 sm:pr-4 md:pr-8">

@@ -50,96 +50,159 @@ const Leaderboard = () => {
   };
 
   return (
-    <div className="w-full flex flex-col md:flex-row max-w-6xl mx-auto min-h-[70vh]">
-      {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-[var(--color-card)] rounded-2xl md:rounded-l-2xl md:rounded-r-none p-2 md:p-4 flex md:flex-col flex-row gap-1 md:gap-4 mb-2 md:mb-0 md:mr-6 shadow-lg mt-4 md:mt-8">
-        {[120].map((m) => (
-          <button
-            key={m}
-            className="flex items-center gap-2 md:gap-3 px-2 md:px-4 py-2 md:py-3 w-full md:w-auto rounded-lg font-semibold text-base md:text-lg transition-colors duration-200 bg-[var(--color-primary)] text-[var(--color-bg)] shadow"
-          >
-            <ClockIcon className="w-5 h-5 md:w-6 md:h-6" />
-            <span className="font-mono">time {m}</span>
-          </button>
-        ))}
-      </aside>
-      {/* Main leaderboard content */}
-      <main className="flex-1 bg-[var(--color-card)] rounded-2xl p-2 md:p-6 shadow-lg overflow-x-auto mx-auto md:ml-8 mt-4 md:mt-8">
-        <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-[var(--color-text)] tracking-tight font-mono">
-          All-time Time {mode} Leaderboard
-        </h2>
-        {loading ? (
-          <div className="text-center py-8">
-            <div className="animate-spin rounded-full h-8 w-8 md:h-12 md:w-12 border-b-2 border-[var(--color-primary)] mx-auto"></div>
-            <p className="mt-4 text-[var(--color-text)] text-base md:text-lg">Loading leaderboard...</p>
-          </div>
-        ) : error ? (
-          <div className="text-center py-8 text-red-500 dark:text-red-400 text-base md:text-lg">
-            {error}
-          </div>
-        ) : (
-          <>
-            <div className="overflow-x-auto">
-              <table className="w-full rounded-lg overflow-hidden bg-[var(--color-card)] text-xs md:text-base" style={{ border: 'none', boxShadow: 'none' }}>
-                <thead>
-                  <tr className="bg-[var(--color-secondary)]">
-                    <th className="p-2 md:p-3 text-left text-[var(--color-text)] font-mono">#</th>
-                    <th className="p-2 md:p-3 text-left text-[var(--color-text)] font-mono">name</th>
-                    <th className="p-2 md:p-3 text-left text-[var(--color-text)] font-mono">wpm</th>
-                    <th className="p-2 md:p-3 text-left text-[var(--color-text)] font-mono">accuracy</th>
-                    <th className="p-2 md:p-3 text-left text-[var(--color-text)] font-mono">score</th>
-                    <th className="p-2 md:p-3 text-left text-[var(--color-text)] font-mono">date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {currentScores.map((score, index) => (
-                    <tr key={score.id} className="border-b border-[var(--color-border)] hover:bg-[var(--color-secondary)] transition-colors">
-                      <td className="p-2 md:p-3 text-[var(--color-text)] font-mono text-base md:text-lg">
-                        {indexOfFirstScore + index + 1 === 1 ? '🥇' :
-                         indexOfFirstScore + index + 1 === 2 ? '🥈' :
-                         indexOfFirstScore + index + 1 === 3 ? '🥉' :
-                         indexOfFirstScore + index + 1}
-                      </td>
-                      <td className="p-2 md:p-3 text-[var(--color-text)] font-mono text-base md:text-lg">{score.username}</td>
-                      <td className="p-2 md:p-3 text-[var(--color-text)] font-mono text-base md:text-lg">{score.wpm}</td>
-                      <td className="p-2 md:p-3 text-[var(--color-text)] font-mono text-base md:text-lg">{score.accuracy}%</td>
-                      <td className="p-2 md:p-3 text-[var(--color-text)] font-mono text-base md:text-lg">{score.score}</td>
-                      <td className="p-2 md:p-3 text-[var(--color-text)] font-mono text-base md:text-lg">
-                        {score.timestamp.toDate().toLocaleDateString()}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+    <div className="w-full max-w-4xl mx-auto flex flex-col" style={{ height: 'calc(100vh - 200px)' }}>
+      {/* Mode header */}
+      <div className="text-center mb-6">
+        <h1 className="text-3xl font-light mb-2" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+          Leaderboard
+        </h1>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: 'var(--color-secondary)' }}>
+          <ClockIcon className="w-5 h-5" style={{ color: 'var(--color-primary)' }} />
+          <span className="font-mono text-sm" style={{ color: 'var(--color-text)' }}>{mode}s</span>
+        </div>
+      </div>
+      
+      {/* Main leaderboard content with scroll */}
+      <main className="flex-1 bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col" style={{ backgroundColor: 'var(--color-card)' }}>
+        <div className="flex-1 overflow-y-auto hide-scrollbar">
+          {loading ? (
+            <div className="text-center py-16">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 mx-auto" style={{ borderColor: 'var(--color-primary)' }}></div>
+              <p className="mt-4" style={{ color: 'var(--color-text)', opacity: 0.7 }}>Loading...</p>
             </div>
-            {scores.length === 0 && (
-              <div className="text-center py-8 text-[var(--color-text)] opacity-70 text-sm md:text-base">
-                No scores yet. Be the first to set a record!
+          ) : error ? (
+            <div className="text-center py-16" style={{ color: 'var(--color-text)', opacity: 0.7 }}>
+              {error}
+            </div>
+          ) : (
+            <>
+              {/* Table headers - sticky */}
+              <div className="grid grid-cols-6 gap-4 px-6 py-3 border-b sticky top-0 z-10" style={{ borderColor: 'var(--color-border)', backgroundColor: 'var(--color-card)' }}>
+                <div className="font-semibold text-sm" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>Rank</div>
+                <div className="font-semibold text-sm col-span-1" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>Name</div>
+                <div className="font-semibold text-sm text-right" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>WPM</div>
+                <div className="font-semibold text-sm text-right" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>Accuracy</div>
+                <div className="font-semibold text-sm text-right" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>Score</div>
+                <div className="font-semibold text-sm" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>Date</div>
               </div>
-            )}
-            {/* Pagination */}
-            {scores.length > 0 && (
-              <div className="flex justify-center mt-4 md:mt-6 space-x-2">
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="px-2 md:px-4 py-1 md:py-2 text-xs md:text-sm font-medium text-[var(--color-text)] bg-[var(--color-card)] border border-[var(--color-border)] rounded-md hover:bg-[var(--color-secondary)] disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Previous
-                </button>
-                <span className="px-2 md:px-4 py-1 md:py-2 text-xs md:text-sm font-medium text-[var(--color-text)]">
-                  Page {currentPage} of {totalPages}
-                </span>
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="px-2 md:px-4 py-1 md:py-2 text-xs md:text-sm font-medium text-[var(--color-text)] bg-[var(--color-card)] border border-[var(--color-border)] rounded-md hover:bg-[var(--color-secondary)] disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Next
-                </button>
+              
+              {/* Table rows */}
+              <div>
+                {currentScores.map((score, index) => {
+                  const rank = indexOfFirstScore + index + 1;
+                  const isTopThree = rank <= 3;
+                  const rowBgColor = isTopThree
+                    ? (rank === 1 ? 'rgba(250, 204, 21, 0.1)' : rank === 2 ? 'rgba(229, 231, 235, 0.3)' : 'rgba(251, 191, 36, 0.05)')
+                    : index % 2 === 0 ? 'transparent' : 'rgba(0, 0, 0, 0.02)';
+                  
+                  return (
+                    <div
+                      key={score.id}
+                      className="grid grid-cols-6 gap-4 px-6 py-4 transition-colors duration-150 hover:bg-opacity-50"
+                      style={{
+                        backgroundColor: rowBgColor,
+                        borderBottom: `1px solid ${isTopThree ? 'transparent' : 'var(--color-border)'}`,
+                        cursor: 'pointer'
+                      }}
+                      onMouseEnter={(e) => {
+                        if (!isTopThree) {
+                          e.currentTarget.style.backgroundColor = 'var(--color-secondary)';
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!isTopThree) {
+                          e.currentTarget.style.backgroundColor = rowBgColor;
+                        }
+                      }}
+                    >
+                      <div className="flex items-center" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>
+                        <span className="font-medium text-lg">
+                          {rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank}
+                        </span>
+                      </div>
+                      <div className="col-span-1 font-medium" style={{ color: 'var(--color-text)', fontFamily: 'system-ui, sans-serif' }}>
+                        {score.username}
+                      </div>
+                      <div className="text-right font-mono" style={{ color: 'var(--color-text)' }}>
+                        {score.wpm}
+                      </div>
+                      <div className="text-right font-mono" style={{ color: 'var(--color-text)' }}>
+                        {score.accuracy}%
+                      </div>
+                      <div className="text-right font-mono font-semibold" style={{ color: isTopThree ? 'var(--color-primary)' : 'var(--color-text)' }}>
+                        {score.score}
+                      </div>
+                      <div className="text-sm" style={{ color: 'var(--color-text)', opacity: 0.6, fontFamily: 'system-ui, sans-serif' }}>
+                        {score.timestamp.toDate().toLocaleDateString()}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            )}
-          </>
+              {scores.length === 0 && (
+                <div className="text-center py-16" style={{ color: 'var(--color-text)', opacity: 0.7 }}>
+                  No scores yet. Be the first to set a record!
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        
+        {/* Pagination - fixed at bottom */}
+        {scores.length > 0 && (
+          <div className="flex justify-center items-center gap-2 p-6 border-t" style={{ borderColor: 'var(--color-border)', backgroundColor: 'var(--color-card)' }}>
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{
+                color: currentPage === 1 ? 'var(--color-text)' : 'var(--color-primary)',
+                backgroundColor: currentPage === 1 ? 'var(--color-secondary)' : 'transparent',
+                border: `1px solid ${currentPage === 1 ? 'var(--color-border)' : 'var(--color-primary)'}`
+              }}
+              onMouseEnter={(e) => {
+                if (currentPage !== 1) {
+                  e.currentTarget.style.backgroundColor = 'var(--color-primary)';
+                  e.currentTarget.style.color = 'var(--color-bg)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (currentPage !== 1) {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = 'var(--color-primary)';
+                }
+              }}
+            >
+              Previous
+            </button>
+            <span className="px-4 py-2 text-sm" style={{ color: 'var(--color-text)', opacity: 0.7 }}>
+              {currentPage} / {totalPages}
+            </span>
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{
+                color: currentPage === totalPages ? 'var(--color-text)' : 'var(--color-primary)',
+                backgroundColor: currentPage === totalPages ? 'var(--color-secondary)' : 'transparent',
+                border: `1px solid ${currentPage === totalPages ? 'var(--color-border)' : 'var(--color-primary)'}`
+              }}
+              onMouseEnter={(e) => {
+                if (currentPage !== totalPages) {
+                  e.currentTarget.style.backgroundColor = 'var(--color-primary)';
+                  e.currentTarget.style.color = 'var(--color-bg)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (currentPage !== totalPages) {
+                  e.currentTarget.style.backgroundColor = 'transparent';
+                  e.currentTarget.style.color = 'var(--color-primary)';
+                }
+              }}
+            >
+              Next
+            </button>
+          </div>
         )}
       </main>
     </div>

@@ -111,8 +111,10 @@ body, .theme-dark, .theme-light, .theme-accent, .theme-pastel, .theme-solarized,
 
 @layer base {
   body {
-    @apply font-mono flex flex-col items-center justify-center;
+    @apply font-mono;
     color: var(--color-text);
+    margin: 0;
+    padding: 0;
   }
 }
 
@@ -185,13 +187,6 @@ a:hover {
   color: #535bf2;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
 
 h1 {
   font-size: 3.2em;
@@ -346,4 +341,46 @@ button:focus-visible {
 }
 .hide-scrollbar::-webkit-scrollbar {
   display: none; /* Chrome/Safari/Webkit */
+}
+
+/* Custom animations for smooth typing effects */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px rgba(34, 197, 94, 0); }
+  50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+  100% { box-shadow: 0 0 5px rgba(34, 197, 94, 0); }
+}
+
+@keyframes errorGlow {
+  0% { box-shadow: 0 0 5px rgba(239, 68, 68, 0); }
+  50% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+  100% { box-shadow: 0 0 5px rgba(239, 68, 68, 0); }
+}
+
+/* Smooth transitions for typing experience */
+.typing-char {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, color, text-shadow;
+}
+
+.typing-char-correct {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.typing-char-incorrect {
+  animation: shake 0.3s ease-in-out;
+}
+
+.caret-glow {
+  animation: glow 1.5s ease-in-out infinite alternate;
 }

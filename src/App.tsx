@@ -18,11 +18,15 @@ const AppContent = ({ theme, setTheme }: { theme: string, setTheme: (theme: stri
   const typingTestRef = useRef<any>(null);
 
   if (!userName) {
-    return <NameInput onNameSubmit={setUserName} />
+    return (
+      <div className="min-h-screen w-full flex items-center justify-center font-mono transition-colors duration-300" style={{ backgroundColor: 'var(--color-bg)' }}>
+        <NameInput onNameSubmit={setUserName} />
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col font-mono transition-colors duration-300">
+    <div className="min-h-screen w-full flex flex-col font-mono transition-colors duration-300" style={{ backgroundColor: 'var(--color-bg)' }}>
       {theme === 'nature' && (
         <>
           <div className="nature-bg-svg nature-svg-1" />
@@ -66,7 +70,7 @@ const AppContent = ({ theme, setTheme }: { theme: string, setTheme: (theme: stri
           </div>
         </div>
       )}
-      <main className="flex-1 flex items-center justify-center w-full">
+      <main className="flex-1 flex items-center justify-center w-full px-4">
         {showLeaderboard ? (
           <Leaderboard />
         ) : (
@@ -107,10 +111,8 @@ function App() {
   }, [theme]);
 
   return (
-    <div className="w-screen h-screen overflow-hidden">
-      <div className="flex flex-col items-center justify-center w-full h-full flex-1">
-        <AppContent theme={theme} setTheme={setTheme} />
-      </div>
+    <div className="w-screen h-screen overflow-hidden flex items-center justify-center" style={{ backgroundColor: 'var(--color-bg)' }}>
+      <AppContent theme={theme} setTheme={setTheme} />
     </div>
   )
 }
