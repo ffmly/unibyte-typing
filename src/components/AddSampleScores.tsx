@@ -1,9 +1,9 @@
-import { addSampleScores } from '../services/firestore';
+import { addSampleScoresFor2Minutes } from '../services/firestore';
 
 const AddSampleScores = () => {
   const handleAddSamples = async () => {
     try {
-      await addSampleScores();
+      await addSampleScoresFor2Minutes();
       alert('Sample scores added successfully!');
     } catch (error) {
       alert('Error adding sample scores. Check console for details.');

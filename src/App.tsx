@@ -4,14 +4,13 @@ import NameInput from './components/NameInput'
 import Leaderboard from './components/Leaderboard'
 import SettingsPanel from './components/SettingsPanel'
 import TopBar from './components/TopBar'
-import ProfilePage from './components/ProfilePage'
 import './App.css'
 
 const AppContent = ({ theme, setTheme }: { theme: string, setTheme: (theme: string) => void }) => {
   const [userName, setUserName] = useState<string | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [showLeaderboard, setShowLeaderboard] = useState(false)
-  const [mode, setMode] = useState(120) // 2 minutes (120 seconds)
+  const [mode] = useState(120) // 2 minutes (120 seconds)
   const [punctuation, setPunctuation] = useState(false)
   const [numbers, setNumbers] = useState(false)
   const [typingActive, setTypingActive] = useState(false)

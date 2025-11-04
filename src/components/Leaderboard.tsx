@@ -7,7 +7,7 @@ const Leaderboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [mode, setMode] = useState(120); // 2 minutes (120 seconds)
+  const [mode] = useState(120); // 2 minutes (120 seconds)
   const scoresPerPage = 10;
 
   const fetchScores = async (selectedMode: number) => {
