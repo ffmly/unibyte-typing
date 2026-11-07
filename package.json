@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "clear-leaderboard": "node scripts/clear-leaderboard.js",
+    "clear-leaderboard:dry-run": "node scripts/clear-leaderboard.js --dry-run",
+    "clear-leaderboard:force": "node scripts/clear-leaderboard.js --force",
+    "restore-leaderboard": "node scripts/restore-leaderboard.js"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.2",

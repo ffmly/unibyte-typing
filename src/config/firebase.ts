@@ -4,13 +4,13 @@ import { getFirestore } from 'firebase/firestore';
 import { getAnalytics, isSupported } from 'firebase/analytics';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDOomCj_tjxMFOLPEMasqPbu4tRrYHyAN8",
-  authDomain: "typingspeed-ab7dd.firebaseapp.com",
-  projectId: "typingspeed-ab7dd",
-  storageBucket: "typingspeed-ab7dd.firebasestorage.app",
-  messagingSenderId: "1093254233647",
-  appId: "1:1093254233647:web:5378d86b724c07196910da",
-  measurementId: "G-48GJFQ1YMD"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 // Initialize Firebase
@@ -26,4 +26,4 @@ export const analytics = async () => {
     return getAnalytics(app);
   }
   return null;
-}; 
+};

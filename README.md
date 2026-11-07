@@ -10,7 +10,7 @@ A modern, MonkeyType-inspired typing speed test web app built with React, TypeSc
 ---
 
 ## 🚀 Live Demo
-> [Try it online!]((https://typingryuu.vercel.app/) <!-- Replace with your deployed link -->
+> [Try it online!](https://typingryuu.vercel.app/) <!-- Replace with your deployed link -->
 
 ---
 
@@ -81,20 +81,68 @@ A: Yes! MIT licensed. Contributions are welcome.
 
 1. **Clone the repo:**
    ```bash
-   git clone https://github.com/yourusername/ryuu-typing-speed.git
-   cd ryuu-typing-speed
+   git clone https://github.com/ffmly/unibyte-typing.git
+   cd unibyte-typing
    ```
 2. **Install dependencies:**
    ```bash
    npm install
    ```
-3. **Add your Firebase config:**
-   - Copy your Firebase config to `src/config/firebase.ts` (replace the placeholder values).
+3. **Configure Environment Variables:**
+   - Create a `.env` file in the project root (see `.env.example`):
+     ```env
+     VITE_FIREBASE_API_KEY=your_api_key
+     VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+     VITE_FIREBASE_PROJECT_ID=your_project
+     VITE_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
+     VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+     VITE_FIREBASE_APP_ID=your_app_id
+     VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
+     ```
 4. **Run locally:**
    ```bash
    npm run dev
    ```
-  
+
+---
+
+## 🧹 Leaderboard Management Tools
+
+CLI tools to view, backup, clear, and restore leaderboard scores in Firebase Firestore:
+
+### 1. Preview Scores (Dry Run)
+Inspect which scores exist without deleting anything:
+```bash
+npm run clear-leaderboard:dry-run
+```
+
+### 2. Clear Leaderboard
+Safely wipe the scores collection (automatically creates a JSON backup in `backups/` first and asks for confirmation):
+```bash
+npm run clear-leaderboard
+```
+- **Skip confirmation prompt:**
+  ```bash
+  npm run clear-leaderboard:force
+  ```
+- **Filter by username:**
+  ```bash
+  node scripts/clear-leaderboard.js --user <username>
+  ```
+- **Filter by mode (e.g., 120s):**
+  ```bash
+  node scripts/clear-leaderboard.js --mode 120
+  ```
+- **Also delete user profiles:**
+  ```bash
+  node scripts/clear-leaderboard.js --include-profiles
+  ```
+
+### 3. Restore Leaderboard
+Restore scores from any previous backup file:
+```bash
+npm run restore-leaderboard -- backups/<backup-filename>.json
+```
 
 ---
 
@@ -117,15 +165,10 @@ Pull requests are welcome! For major changes, please open an issue first to disc
 
 ---
 
-## Screenshots
-<!-- Add screenshots here -->
-
----
-
 ## Contact / Support
 For any issues, contact me on [Instagram](https://instagram.com/ffm.ly) or open a GitHub issue.
 
 ---
 
 ## License
-MIT 
+MIT
